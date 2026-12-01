@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DadosPlantacao" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/DadosPlantacao.gd" id="1_dplant"]
+
+[ext_resource type="Texture2D" path="res://assets/farm/Mandioca_0.png" id="fase_0"]
+[ext_resource type="Texture2D" path="res://assets/farm/Mandioca_1.png" id="fase_1"]
+[ext_resource type="Texture2D" path="res://assets/farm/Mandioca_2.png" id="fase_2"]
+[ext_resource type="Texture2D" path="res://assets/farm/Mandioca_3.png" id="fase_3"]
+[ext_resource type="Texture2D" path="res://assets/farm/Mandioca_4.png" id="fase_4"]
+
+[resource]
+script = ExtResource("1_dplant")
+nome_planta = "Mandioca"
+custo_semente = 6.0
+preco_venda = 32.0
+fases_crescimento = Array[Texture2D]([ExtResource("fase_0"), ExtResource("fase_1"), ExtResource("fase_2"), ExtResource("fase_3"), ExtResource("fase_4")])
+necessidade_agua = 1
+resistencia_seca = 10
+estacoes_adequadas = Array[String](["Chuvosa", "Seca", "Primavera", "Verão", "Outono"])
+
+dias_crescimento = 8
+dias_rebrota = 0

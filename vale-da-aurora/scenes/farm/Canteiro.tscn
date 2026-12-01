@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://dcanteiro001"]
+
+[ext_resource type="Script" path="res://scripts/farm/Canteiro.gd" id="1_canteiro"]
+[ext_resource type="Texture2D" path="res://assets/farm/solo_estados.png" id="2_solo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_solo"]
+texture = ExtResource("2_solo")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_canteiro"]
+sources/0 = SubResource("TileSetAtlasSource_solo")
+
+[node name="Canteiro" type="TileMapLayer" groups=["canteiros"]]
+tile_set = SubResource("TileSet_canteiro")
+script = ExtResource("1_canteiro")
+
+[node name="IndicadorGrid" type="Sprite2D" parent="."]
+z_index = 5

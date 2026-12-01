@@ -1,0 +1,198 @@
+[gd_scene load_steps=31 format=3 uid="uid://d1x6aurora001"]
+
+[ext_resource type="Script" path="res://scripts/player/Aurora.gd" id="1_aurora"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/rotations/south.png" id="2_south"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/rotations/north.png" id="3_north"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/rotations/east.png" id="4_east"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/rotations/west.png" id="5_west"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/south/frame_000.png" id="6_ws0"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/south/frame_001.png" id="7_ws1"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/south/frame_002.png" id="8_ws2"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/south/frame_003.png" id="9_ws3"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/south/frame_004.png" id="10_ws4"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/south/frame_005.png" id="11_ws5"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/north/frame_000.png" id="12_wn0"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/north/frame_001.png" id="13_wn1"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/north/frame_002.png" id="14_wn2"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/north/frame_003.png" id="15_wn3"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/north/frame_004.png" id="16_wn4"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/north/frame_005.png" id="17_wn5"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/east/frame_000.png" id="18_we0"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/east/frame_001.png" id="19_we1"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/east/frame_002.png" id="20_we2"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/east/frame_003.png" id="21_we3"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/east/frame_004.png" id="22_we4"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/east/frame_005.png" id="23_we5"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/west/frame_000.png" id="24_ww0"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/west/frame_001.png" id="25_ww1"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/west/frame_002.png" id="26_ww2"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/west/frame_003.png" id="27_ww3"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/west/frame_004.png" id="28_ww4"]
+[ext_resource type="Texture2D" path="res://assets/player/Idle/animations/Walking/west/frame_005.png" id="29_ww5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aurora"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ws0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ws1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ws2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ws3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ws4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ws5")
+}],
+"loop": true,
+"name": &"andar_baixo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wn0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_wn2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_wn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_wn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_wn5")
+}],
+"loop": true,
+"name": &"andar_cima",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_we0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_we1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_we2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_we3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_we4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_we5")
+}],
+"loop": true,
+"name": &"andar_direita",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_ww0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_ww1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ww2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_ww3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_ww4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_ww5")
+}],
+"loop": true,
+"name": &"andar_esquerda",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_south")
+}],
+"loop": true,
+"name": &"ficar_parado",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_south")
+}],
+"loop": true,
+"name": &"parada",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_south")
+}],
+"loop": true,
+"name": &"parada_baixo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_north")
+}],
+"loop": true,
+"name": &"parada_cima",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_east")
+}],
+"loop": true,
+"name": &"parada_direita",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_west")
+}],
+"loop": true,
+"name": &"parada_esquerda",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pes"]
+radius = 4.0
+height = 10.0
+
+[node name="Aurora" type="CharacterBody2D"]
+y_sort_enabled = true
+script = ExtResource("1_aurora")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -20)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_aurora")
+animation = &"parada_baixo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+rotation = 1.5707963
+shape = SubResource("CapsuleShape2D_pes")
+
+[node name="RaioInteracao" type="RayCast2D" parent="."]
+position = Vector2(0, -3)
+target_position = Vector2(0, 20)
+collide_with_areas = true

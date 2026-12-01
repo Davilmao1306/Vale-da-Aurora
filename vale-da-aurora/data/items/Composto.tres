@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadosFertilizante" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/resources/DadosFertilizante.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nome = "Composto orgânico"
+preco = 5.0
+descricao = "No jogo: conserva uma noite de umidade e dá um dia extra de crescimento após duas noites irrigadas. Na vida real, a decomposição varia e a matéria orgânica ajuda a estrutura do solo."
+dias_para_bonus = 2
+conserva_umidade = true

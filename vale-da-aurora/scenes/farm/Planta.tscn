@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dplanta0001"]
+
+[ext_resource type="Script" path="res://scripts/farm/Planta.gd" id="1_planta"]
+[ext_resource type="Texture2D" path="res://assets/farm/planta_broto.png" id="2_broto"]
+
+[node name="Planta" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_planta")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_broto")

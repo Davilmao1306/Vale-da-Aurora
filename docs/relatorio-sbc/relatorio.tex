@@ -1,0 +1,118 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage[top=3.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+\pagestyle{empty}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\bfseries\fontsize{13}{15}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}{\bfseries\normalsize}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\captionsetup{font={small,bf},labelsep=period}
+\renewcommand{\figurename}{Figura}
+\Urlmuskip=0mu plus 1mu
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\fontsize{16}{18}\selectfont\bfseries Vale da Aurora: um jogo de simulação rural para a educação sobre água, solo e fertilizantes\par}
+\vspace{12pt}
+{\bfseries [Nome(s) do(s) autor(es)]\par}
+\vspace{6pt}
+[Instituição — Curso ou departamento]\\{}[Cidade — Estado — Brasil]\\{}[E-mail(s)]
+\end{center}
+\vspace{12pt}
+\begin{center}\begin{minipage}{0.8\textwidth}
+\textbf{Abstract.} \textit{This report presents Vale da Aurora, a two-dimensional farming simulation game set in the semi-arid region of Bahia, Brazil. Developed with Godot Engine, the game combines crop cultivation, water management, trading and daily planning with educational content on organic and mineral fertilizers. Its main features include a cistern, a watering can with limited capacity, an educational notebook, interactive objects with simplified physics, and audiovisual feedback. The report describes the game design, software architecture and technical verification documented for the prototype. The available records report 91 successful automated checks. These checks provide evidence of functional consistency, but do not establish learning outcomes or usability. Future work includes evaluation with players and educators, broader accessibility assessment and validation on the target distribution platforms.}
+
+\vspace{6pt}\noindent\textbf{Resumo.} \textit{Este relatório apresenta o Vale da Aurora, um jogo de simulação rural bidimensional ambientado no semiárido baiano. Desenvolvido na Godot Engine, o jogo combina cultivo, gestão da água, comércio e planejamento diário com conteúdos educativos sobre fertilizantes orgânicos e minerais. Seus principais recursos incluem cisterna, regador com capacidade limitada, Caderno da roça, objetos interativos com física simplificada e retorno audiovisual. O texto descreve a concepção do jogo, a arquitetura de software e a verificação técnica documentada para o protótipo. Os registros disponíveis informam 91 verificações automatizadas aprovadas, evidência de consistência funcional que não comprova aprendizagem ou usabilidade. Como trabalhos futuros, propõem-se avaliação com jogadores e educadores, ampliação da análise de acessibilidade e validação nas plataformas de distribuição.}
+\end{minipage}\end{center}
+\section*{1. Introdução}
+A utilização de jogos digitais em atividades educativas permite organizar experiências nas quais o participante toma decisões e observa consequências em um ambiente interativo. No campo dos jogos sérios, a finalidade formativa integra a concepção da experiência, ultrapassando o entretenimento como objetivo exclusivo (Zyda, 2005). Essa perspectiva fundamenta a proposta do Vale da Aurora, que aproxima uma rotina de cultivo de questões relacionadas à água, ao solo e ao uso de fertilizantes.
+
+Ambientado no semiárido baiano, o jogo apresenta uma fazenda compacta na qual o jogador prepara canteiros, planta, irriga, colhe e comercializa a produção. O gerenciamento de recursos limitados articula-se ao descanso, aos horários de funcionamento da Feira e à convivência com uma personagem da comunidade. A ambientação regional orienta a presença da cisterna, das culturas de feijão, mandioca e milho e de elementos cotidianos, como a rapadura.
+
+O objetivo deste relatório é descrever a implementação e discutir o potencial educativo do protótipo, sem atribuir eficácia pedagógica ainda não medida. A exposição segue a organização do documento OverChemical fornecido como modelo: introdução, metodologia, apresentação do jogo e conclusões. Foram acrescentadas uma seção de verificação e uma explicitação dos limites da simulação para distinguir funcionamento técnico de resultados educacionais.
+
+\section*{2. Metodologia}
+O trabalho é apresentado como um relato descritivo de desenvolvimento de software. A elaboração deste relatório utilizou o código e a documentação da edição educativa do Vale da Aurora, os registros de verificação técnica e as capturas de tela disponíveis. O anexo orientou a organização textual, sem transferência de seus autores, vínculos institucionais ou resultados para este projeto. O recorte técnico corresponde à versão documentada em 24 de novembro de 2026.
+
+O desenvolvimento foi organizado em ciclos de implementação e verificação: estruturação da rotina agrícola, inclusão de sistemas de energia e comércio, integração de áudio e distribuição e ampliação dos conteúdos educativos. Essa organização descreve as etapas registradas no projeto; não corresponde a um experimento com participantes. Não foram disponibilizados dados de aplicação em sala de aula, questionários de usabilidade ou medidas de aprendizagem.
+
+\subsection*{2.1. Ferramentas e arquitetura de software}
+O protótipo utiliza a Godot Engine 4.7.2, GDScript e renderização de compatibilidade, com resolução lógica de 640 $\times$ 360 pixels. A organização em cenas, nós e sinais favorece a separação entre entidades, interface e regras de jogo, conforme os recursos descritos na documentação da Godot Engine (Godot Engine, s.d.). Dados de culturas, consumíveis e fertilizantes são representados por recursos próprios, permitindo manter características dos itens separadas da lógica de interação.
+
+A arquitetura reúne gerenciadores de tempo, clima, estado do jogo, rotina e áudio. A personagem emprega CharacterBody2D e movimentação em quatro direções; os canteiros controlam preparo, umidade, plantio, crescimento e colheita. A interface exibe informações contextuais e pausa a simulação durante a consulta a menus. O salvamento local em JSON preserva o estado da fazenda e admite campos opcionais para compatibilidade com arquivos de versões anteriores.
+
+\subsection*{2.2. Design de interação e recursos audiovisuais}
+A apresentação combina cenário ilustrado e elementos em pixel art, com visão superior e ações por teclado, mouse ou controle. Os textos da interface são renderizados como texto, com a fonte Atkinson Hyperlegible, contraste reforçado e corpo mínimo de 13 pixels na resolução lógica. Essas escolhas buscam favorecer a leitura, mas não substituem uma avaliação formal de acessibilidade com diferentes públicos e configurações de tela.
+
+O sistema sonoro reúne duas faixas instrumentais originais sintetizadas, três ambientes e 14 efeitos. Música, efeitos e ambiente possuem ajustes independentes de volume. A paisagem sonora varia conforme horário e clima, e ações válidas, como compra e colheita, produzem retorno específico. Na versão Web, a reprodução é iniciada após um gesto do jogador, respeitando as restrições usuais de reprodução automática dos navegadores.
+
+\subsection*{2.3. Organização dos conteúdos educativos}
+O conteúdo sobre adubação foi organizado com apoio em materiais da Embrapa, conforme as referências reunidas nas fontes do próprio projeto. Nesta elaboração, essas páginas não puderam ser novamente consultadas; sua identificação foi mantida a partir do registro documental da edição educativa. O Caderno da roça aborda conservação da água, matéria orgânica, planejamento e diferenças entre adubos orgânicos e minerais. A proposta evita tratar produtos naturais como automaticamente inofensivos ou fertilizantes minerais como equivalentes a agrotóxicos: finalidade, composição e manejo são aspectos distintos.
+
+Os materiais consultados destacam a participação da matéria orgânica nas propriedades do solo e a necessidade de considerar análise do solo, exigências da cultura e manejo na adubação (Embrapa, s.d.a; s.d.b). Ambos os tipos de fertilizante contêm substâncias químicas e podem gerar perdas de nutrientes e impactos quando empregados inadequadamente (Embrapa, s.d.c). Por isso, os efeitos numéricos presentes no jogo são identificados como regras didáticas, sem equivalência direta com doses ou prazos agronômicos.
+
+\section*{3. Jogo produzido}
+O ciclo principal consiste em preparar a terra, escolher sementes, plantar, buscar água, irrigar e acompanhar o desenvolvimento das culturas. A colheita é guardada na bolsa e pode ser colocada na caixa de expedição para pagamento durante a noite. A Figura 1 apresenta a organização visual da fazenda e seus principais pontos de interação.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.83\textwidth]{fazenda.png}
+\caption{Ambiente da fazenda na edição educativa do Vale da Aurora. Fonte: captura do protótipo.}
+\end{figure}
+\subsection*{3.1. Rotina, economia e comunidade}
+O relógio simulado percorre o período das 06h às 02h, enquanto determinadas ações consomem energia. O descanso junto à casa permite iniciar outro dia; dormir tarde ou atingir o horário de desmaio implica consequências na recuperação e nos recursos. O jogador precisa, portanto, relacionar suas escolhas de cultivo à disponibilidade de tempo e energia, em vez de executar tarefas sem restrições.
+
+A Feira funciona das 08h às 18h e oferece sementes, água, rapadura, ampliação da cisterna e fertilizantes. A compra exige proximidade e saldo suficiente. Dona Lúcia introduz diálogos, amizade e uma encomenda de três feijões. A meta da demonstração reúne 12 colheitas, saldo acumulado de vendas menos compras e taxas de pelo menos R\$ 100 e ampliação da cisterna. Esses objetivos organizam a progressão, sem representar uma avaliação escolar.
+
+\subsection*{3.2. Cisterna, regador e cultivo}
+O abastecimento distingue dois reservatórios: a cisterna armazena a reserva de água da fazenda, enquanto o regador transporta até 12 litros no modelo simulado. Ao interagir com a cisterna, o jogador transfere água para o regador. Essa transferência não cria água nem é contabilizada como irrigação; o consumo ocorre quando a água é aplicada ao canteiro. A chuva interfere na umidade e no reabastecimento da reserva.
+
+Feijão, mandioca e milho possuem exigências e tempos de crescimento diferentes. O avanço depende de dias irrigados, e períodos secos podem prejudicar o desenvolvimento das plantas. Os valores de consumo e duração foram escolhidos para o funcionamento do jogo: não são estimativas de necessidade hídrica ou recomendações de calendário agrícola para o semiárido.
+
+\subsection*{3.3. Fertilizantes e Caderno da roça}
+A Feira comercializa composto orgânico por R\$ 5 e fertilizante mineral por R\$ 7. No modelo do jogo, o composto conserva um ciclo adicional de umidade e concede um avanço extra após duas noites irrigadas; o mineral representa um produto solúvel e antecipa esse benefício para a primeira noite irrigada, sem retenção adicional de umidade. Só é permitida uma aplicação por canteiro e ciclo, e a adubação não substitui a irrigação.
+
+Essas diferenças são uma abstração: fertilizantes minerais também podem apresentar liberação lenta, e o comportamento dos materiais orgânicos depende de composição, decomposição e condições do solo. A comparação deve ser interpretada como ponto de partida para discussão, não como classificação universal. O Caderno da roça reúne explicações, fontes e um desafio com retorno imediato, sem perda de dinheiro ou energia, conforme exemplificado na Figura 2.
+
+O jogo registra quatro experiências: buscar água, aplicar adubo, empurrar uma caixa e responder corretamente ao desafio. Tais registros identificam ações realizadas no sistema; não permitem concluir que conceitos foram compreendidos ou retidos pelo jogador.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.83\textwidth]{caderno.png}
+\caption{Caderno da roça com conteúdo educativo e navegação por temas. Fonte: captura do protótipo.}
+\end{figure}
+\subsection*{3.4. Física e persistência}
+Duas caixas móveis utilizam RigidBody2D, com massa, aplicação de forças, amortecimento e colisões. A personagem pode empurrá-las e observar sua desaceleração ao cessar o contato. Como o cenário é visto de cima, a gravidade é desativada nesse sistema e a rotação é restringida. A mecânica permite explorar uma relação simplificada entre ação e movimento, sem constituir uma reprodução completa da física de objetos reais.
+
+O salvamento preserva posição da personagem e das caixas, culturas, umidade, adubação, dinheiro, água, inventário, rotina e registros educativos. O navegador e o executável mantêm dados locais separados, sem sincronização automática. A proposta de distribuição contempla Web e Windows de 64 bits; os recursos educativos e sonoros do aplicativo podem ser utilizados offline após o download.
+
+\section*{4. Verificação técnica e limitações}
+Os registros da versão analisada documentam 91 verificações automatizadas aprovadas: 41 para ciclo e regressão, 15 para áudio e 35 para recursos educativos. Os casos abrangem crescimento, energia, expedição sem pagamento duplicado, persistência, compatibilidade de salvamentos, transferência de água, efeitos dos fertilizantes, colisões, reprodução de áudio e funcionamento do desafio. Este relatório sintetiza os registros existentes; não apresenta uma nova execução dessas verificações.
+
+As capturas nativas oferecem evidência visual das telas implementadas. A inspeção do pacote Windows incluiu estrutura do executável, recursos incorporados e integridade do arquivo de distribuição. Entretanto, os registros não incluem execução em um sistema Windows nem validação completa no navegador. Exportar um pacote e verificar sua integridade não garante que ele funcione em todas as configurações de destino.
+
+Os testes técnicos não medem engajamento, acessibilidade percebida ou aprendizagem. Também não há dados que permitam afirmar aumento de consciência ambiental ou mudança de práticas agrícolas. O protótipo não simula análise laboratorial do solo, dosagem por área, concentração de sais ou dinâmica detalhada de nutrientes. Sua utilização educativa deve explicitar essas simplificações e pode ser acompanhada de discussão mediada por educadores.
+
+\section*{5. Conclusões e trabalhos futuros}
+O Vale da Aurora integra simulação rural, gestão de recursos e conteúdos introdutórios sobre água e adubação em uma ambientação ligada ao semiárido baiano. A versão descrita reúne cultivo, cisterna, comércio, rotina diária, interação comunitária, áudio, física simplificada e Caderno da roça. A organização modular e os registros de verificação sustentam a descrição de um protótipo funcional, sem demonstrar, por si, eficácia pedagógica.
+
+Como trabalhos futuros, recomenda-se realizar testes de uso com jogadores e educadores, mediante os procedimentos éticos aplicáveis, e avaliar compreensão dos conceitos antes e depois da experiência. Também são pertinentes a revisão do conteúdo por especialistas em agronomia, a avaliação de leitura em diferentes telas e a validação da execução nas plataformas finais. O aprimoramento do projeto deverá preservar a distinção entre regras de jogo e recomendações técnicas para o cultivo real.
+
+\section*{Referências}
+\noindent\hangindent=0.5cm Araujo, N. S. e Sarinho, V. (s.d.). OverChemical: Um Jogo de Simulação e Gerenciamento de Processos Laboratoriais em Pixel Art. Documento fornecido pelo solicitante, 6 p. Utilizado como modelo de organização textual.\par\vspace{6pt}
+\noindent\hangindent=0.5cm Embrapa (s.d.a). Adubação orgânica. Agência de Informação Tecnológica: cultivo de pimenta. Disponível em: \url{https://www.embrapa.br/web/agencia-de-informacao-tecnologica/cultivos/pimenta/producao/manejo-do-solo/adubacao-organica}. Endereço registrado na documentação do projeto em 24 nov. 2026.\par\vspace{6pt}
+\noindent\hangindent=0.5cm Embrapa (s.d.b). Adubação e nutrição. Agência de Informação Tecnológica: cultivo de tomate. Disponível em: \url{https://www.embrapa.br/web/agencia-de-informacao-tecnologica/cultivos/tomate/producao/manejo-do-solo/adubacao-e-nutricao}. Endereço registrado na documentação do projeto em 24 nov. 2026.\par\vspace{6pt}
+\noindent\hangindent=0.5cm Embrapa (s.d.c). Perdas de nutrientes. Agência de Informação Tecnológica: agricultura e meio ambiente. Disponível em: \url{https://www.embrapa.br/en/web/agencia-de-informacao-tecnologica/tematicas/agricultura-e-meio-ambiente/qualidade/residuos/perdas-de-nutrientes}. Endereço registrado na documentação do projeto em 24 nov. 2026.\par\vspace{6pt}
+\noindent\hangindent=0.5cm Godot Engine (s.d.). Godot Engine documentation. Disponível em: \url{https://docs.godotengine.org/}. Acesso em: 1 dez. 2026.\par\vspace{6pt}
+\noindent\hangindent=0.5cm Vale da Aurora (2026). Documentação técnica da edição educativa: README, arquitetura, fontes educativas e registros de testes. Versão documentada em 24 nov. 2026. Material do projeto.\par\vspace{6pt}
+\noindent\hangindent=0.5cm Zyda, M. (2005). From visual simulation to virtual reality to games. Computer, 38(9):25–32.\par\vspace{6pt}
+\end{document}

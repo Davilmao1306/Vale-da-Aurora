@@ -1,0 +1,8 @@
+# Arquivos temporários e cache do Godot 4
+.godot/
+export_presets.cfg
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

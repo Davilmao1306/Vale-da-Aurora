@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadosFertilizante" load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/resources/DadosFertilizante.gd" id="1"]
+[resource]
+script = ExtResource("1")
+nome = "Fertilizante mineral"
+preco = 7.0
+descricao = "No jogo: dá um dia extra de crescimento na primeira noite irrigada. Não conserva umidade. O produto representa um mineral solúvel; existem outras formulações e velocidades de liberação."
+dias_para_bonus = 1
+conserva_umidade = false
